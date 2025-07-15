@@ -1,0 +1,5 @@
+services:
+  image: sqiva-jenkins:latest
+  build: 
+    context: .
+    dockerfile: Dockerfile.jenkins

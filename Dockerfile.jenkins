@@ -1,0 +1,14 @@
+FROM jenkins/jenkins:jdk21
+
+USER root
+
+# Install tools
+RUN apt-get update && \
+    apt-get install -y \
+    ssh \
+    rsync \
+    unzip \
+    curl \
+    git
+
+USER jenkins
