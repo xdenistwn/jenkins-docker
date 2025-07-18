@@ -2,20 +2,11 @@ FROM jenkins/jenkins:jdk21
 
 USER root
 
-# Install tools
-RUN apt-get update && \
-    apt-get install -y \
-    ssh \
-    rsync \
-    unzip \
-    curl \
-    git \
-    docker.io
-
 # install default user base on user host
 ARG USER_NAME="jenkins"
 ARG USER_ID="1000"
 ARG GROUP_ID="1000"
+ARG DOCKER_GID="1"
 
 # custom group add
 RUN if ! getent group ${GROUP_ID}; then \
@@ -30,7 +21,26 @@ RUN if ! id -u ${USER_ID} >/dev/null 2>&1; then \
       echo "✅ Skip user add due User ID ${USER_ID} already exists"; \
     fi
 
-RUN usermod -aG docker ${USER_NAME}
+# docker group to user
+RUN if ! getent group ${DOCKER_GID}; then \
+        groupadd -g ${DOCKER_GID} docker; \
+    else \
+        EXISTING_GROUP="$(getent group ${DOCKER_GID} | cut -d: -f1)"; \
+        if [ "$EXISTING_GROUP" != "docker" ]; then \
+                echo "[INFO] Renaming group $EXISTING_GROUP to 'docker'"; \
+                groupmod -n docker $EXISTING_GROUP; \
+        fi \
+    fi && usermod -aG docker ${USER_NAME}
+
+# Install tools
+RUN apt-get update && \
+    apt-get install -y \
+    ssh \
+    rsync \
+    unzip \
+    curl \
+    git \
+    docker.io
 
 USER ${USER_NAME}
 WORKDIR /home/${USER_NAME}
