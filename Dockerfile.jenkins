@@ -9,7 +9,8 @@ RUN apt-get update && \
     rsync \
     unzip \
     curl \
-    git
+    git \
+    docker.io
 
 # install default user base on user host
 ARG USER_NAME="jenkins"
@@ -28,6 +29,8 @@ RUN if ! id -u ${USER_ID} >/dev/null 2>&1; then \
     else \
       echo "✅ Skip user add due User ID ${USER_ID} already exists"; \
     fi
+
+RUN usermod -aG docker ${USER_NAME}
 
 USER ${USER_NAME}
 WORKDIR /home/${USER_NAME}

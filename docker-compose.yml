@@ -3,9 +3,10 @@ services:
     image: sqiva-jenkins:latest
     container_name: jenkins
     restart: unless-stopped
+    expose:
+      - 8080
     ports:
-      - "8080:8080"
       - "50000:50000"
     volumes:
-      - /home/${USER_NAME}:/var/jenkins_home
+      - /home/${USER_NAME}/jenkins-home-vol:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock  # DooD trick
