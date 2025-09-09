@@ -7,6 +7,9 @@ services:
       - 8080
     ports:
       - "50000:50000"
+    environment:
+      - TZ=Asia/Jakarta
     volumes:
       - /share/jenkins/data:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock
+      - /share/project/jenkins:/share/project/jenkins
