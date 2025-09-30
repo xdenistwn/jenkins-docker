@@ -1,9 +1,21 @@
 #!/bin/bash
 
 USER_NAME=$1
+IMAGE_NAME=$2
+IMAGE_VERSION=$3
 
 if [ -z "$USER_NAME" ]; then
     echo "[ERROR] Please provide a host username as the first arguments."
+    exit 1
+fi
+
+if [ -z "$IMAGE_NAME" ]; then
+    echo "[ERROR] Please provide a image_name as the second arguments."
+    exit 1
+fi
+
+if [ -z "$IMAGE_VERSION" ]; then
+    echo "[ERROR] Please provide a image_version as the third arguments."
     exit 1
 fi
 
@@ -29,4 +41,4 @@ docker build \
     --build-arg GROUP_NAME=$USER_NAME \
     --build-arg GROUP_ID=$GROUP_ID \
     --build-arg DOCKER_GID=$DOCKER_GID \
-    -t sqiva-jenkins:latest -f Dockerfile.jenkins .
+    -t $IMAGE_NAME:$IMAGE_VERSION -f Dockerfile.jenkins .
